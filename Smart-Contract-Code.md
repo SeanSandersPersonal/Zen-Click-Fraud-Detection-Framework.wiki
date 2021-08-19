@@ -18,7 +18,7 @@ This requires that we generate a smart contract that:
 ## Smart Contract Code
 The code is as follows:
 
-```
+```solidity
 pragma solidity >=0.5.15;
 pragma experimental ABIEncoderV2;
 
