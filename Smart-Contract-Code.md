@@ -1,6 +1,6 @@
 # Smart Contract Code Details
 
-The Jimple code we are interesting in looking for that is associated with click fraud is as follows:
+The Jimple code we are interested in looking for that is associated with click fraud is as follows:
 
 ```
 try {
@@ -16,27 +16,39 @@ This requires that we generate a smart contract that:
 * Can track the clicks for each Android app
 
 ## Smart Contract Code
-The code is as follows:
+At the time of creation, we opted to use the solidity compiler version that is greater than or equal to 0.5.15.
+Also, we opted to use the experimental ABI Encoder version 2.
 
+This is represented below:
 ```solidity
 pragma solidity >=0.5.15;
 pragma experimental ABIEncoderV2;
+```
 
+In our contract, we have created a struct to be able to track the clicks for each application, the smart contract address for the application, and the Android application name.
 
-
-contract ApplicationAdvert{
-    
-    // ----------------------STRUCT FOR APPLICATION SIDE-----------------------------------------
-    struct Application{
+```solidity
+struct Application{
         address AppAddrUsed;
         string AppName;
         uint clicks;
-    }
-    
-    string private AppNameSet;
+}
+```
+
+A private string variable was set to allow for the tracking of the application.
+Also, we had to create a mapping to be able to access the struct and filled it with the appropriate information.
+Below is the code we used in our smart contract.
+
+```solidity
+string private AppNameSet;
     // -------------------------------MAPPINGS-----------------------------------------------
-    mapping(string => Application) private app;
-    
+mapping(string => Application) private app;
+
+```
+
+To set the application name we used the function called SetAppName. This function populates the structure with the appropriate application name that is passed. Also, the ```msg.sender``` is associated with the wallet address of the individual who initiated the populating of the struct. Also, the private string variable AppNameSet is populated with the application name.
+ 
+```solidity  
    
     function SetAppName(string memory name) public{
             AppNameSet = name;
@@ -44,21 +56,28 @@ contract ApplicationAdvert{
 	        app[name].AppAddrUsed = msg.sender;
 	   
 	}
+```
+
+To increment the click count for every time the Android application advertisement is clicked, the function IncrementClickCount was created. The function only is in charge of incrementing the advertisement click count by one.
+```solidity
 	
 	function IncrementClickCount() public{
 	
 	    app[AppNameSet].clicks=app[AppNameSet].clicks+1;
 	}
 	
- 
-	
-    function ReturnStructAppName() public view returns(string memory){
-	   return app[AppNameSet].AppName; 
+ ```
+Before returning the click, it is required to ensure that the application name is set properly. The function ReturnStructAppName was created for this purpose.
+```solidity
+    function ReturnStructAppName(string AppName) public view returns(string memory){
+	   return app[AppName].AppName; 
 	}
-	
-	function ReturnClicks() public view returns(uint){
-	   return app[AppNameSet].clicks; 
-	}
+```
 
-}
+To return the information for the clicks for the specified application, the ReturnClicks function was created.
+```solidity
+
+	function ReturnClicks(string AppName) public view returns(uint){
+	   return app[AppName].clicks; 
+	}
 ```
