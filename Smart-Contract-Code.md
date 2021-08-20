@@ -17,12 +17,10 @@ This requires that we generate a smart contract that:
 
 ## Smart Contract Code
 At the time of creation, we opted to use the solidity compiler version that is greater than or equal to 0.5.15.
-Also, we opted to use the experimental ABI Encoder version 2.
 
 This is represented below:
 ```solidity
 pragma solidity >=0.5.15;
-pragma experimental ABIEncoderV2;
 ```
 
 In our contract, we have created a struct to be able to track the clicks for each application, the smart contract address for the application, and the Android application name.
