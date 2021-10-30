@@ -30,7 +30,9 @@ struct Application{
         address AppAddrUsed;
         string AppName;
         uint clicks;
+        uint invalidclicks;
 }
+
 ```
 
 A private string variable was set to allow for the tracking of the application.
@@ -65,6 +67,16 @@ To increment the click count for every time the Android application advertisemen
 	}
 	
  ```
+
+To increment the invalid click count for every time the Android application advertisement is clicked without any user interaction, the function IncrementInvalidClickCount was created. The function only is in charge of incrementing the advertisement invalid click count by one.
+```solidity
+	
+	function IncrementClickCount() public{
+	
+	    app[AppNameSet].invalidclicks=app[AppNameSet].invalidclicks+1;
+	}
+	
+ ```
 Before returning the click, it is required to ensure that the application name is set properly. The function ReturnStructAppName was created for this purpose.
 ```solidity
     function ReturnStructAppName(string AppName) public view returns(string memory){
@@ -77,5 +89,13 @@ To return the information for the clicks for the specified application, the Retu
 
 	function ReturnClicks(string AppName) public view returns(uint){
 	   return app[AppName].clicks; 
+	}
+```
+
+To return the information for the invalid clicks for the specified application, the ReturnInvalidClicks function was created.
+```solidity
+
+	function ReturnInvalidClicks(string memory AppName) public view returns(uint){
+	   return app[AppName].invalidclicks; 
 	}
 ```
