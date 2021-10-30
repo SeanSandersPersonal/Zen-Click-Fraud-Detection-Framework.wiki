@@ -71,7 +71,7 @@ To increment the click count for every time the Android application advertisemen
 To increment the invalid click count for every time the Android application advertisement is clicked without any user interaction, the function IncrementInvalidClickCount was created. The function only is in charge of incrementing the advertisement invalid click count by one.
 ```solidity
 	
-	function IncrementClickCount() public{
+	function IncrementInvalidClickCount() public{
 	
 	    app[AppNameSet].invalidclicks=app[AppNameSet].invalidclicks+1;
 	}
